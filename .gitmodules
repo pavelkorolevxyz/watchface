@@ -1,0 +1,3 @@
+[submodule "tools/miband9-face-packer"]
+	path = tools/miband9-face-packer
+	url = https://github.com/brigealong/miband9-face-packer

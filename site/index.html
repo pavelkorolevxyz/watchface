@@ -1,0 +1,223 @@
+<!doctype html>
+<html data-craft-delivery="web" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Watchface</title>
+  <meta name="description" content="A watchface for the Xiaomi Smart Band 9.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&amp;family=Onest:wght@400..600&amp;display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="face/face.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8 8 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  </svg>
+  <main class="shell" data-craft-layout="interface" data-craft-shell="app">
+    <header class="workspace-head workspace-head--compact">
+      <div class="workspace-head__main"><h1>Watchface</h1></div>
+      <div class="workspace-head__tools">
+        <a class="button button--quiet head-link" href="https://github.com/pavelkorolevxyz/watchface">GitHub</a>
+        <a class="button button--primary" href="https://github.com/pavelkorolevxyz/watchface/releases/latest/download/watch.face">
+          <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span>Download</span></a>
+        <button class="button button--stable button--icon theme-switch" type="button" data-theme-toggle aria-pressed="false">
+          <span class="button__label button__label--rest"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg></span>
+          <span class="button__label button__label--pressed"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="showcase">
+      <section class="stage" aria-label="Preview">
+        <div class="device" id="device" data-color="black">
+          <svg class="device__body" viewBox="0 0 300 1000" aria-hidden="true">
+            <defs>
+              <linearGradient id="strap-shade" x1="0" x2="1">
+                <stop offset="0" stop-color="#000" stop-opacity=".38"/>
+                <stop offset=".14" stop-color="#000" stop-opacity=".08"/>
+                <stop offset=".5" stop-color="#fff" stop-opacity=".06"/>
+                <stop offset=".86" stop-color="#000" stop-opacity=".08"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".38"/>
+              </linearGradient>
+              <linearGradient id="strap-fade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".1" stop-color="#fff"/>
+                <stop offset=".9" stop-color="#fff"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <mask id="fade"><rect width="300" height="1000" fill="url(#strap-fade)"/></mask>
+              <linearGradient id="metal" x1="0" x2="1">
+                <stop offset="0" style="stop-color:var(--metal-dark)"/>
+                <stop offset=".07" style="stop-color:var(--metal-light)"/>
+                <stop offset=".2" style="stop-color:var(--metal-mid)"/>
+                <stop offset=".8" style="stop-color:var(--metal-mid)"/>
+                <stop offset=".93" style="stop-color:var(--metal-light)"/>
+                <stop offset="1" style="stop-color:var(--metal-dark)"/>
+              </linearGradient>
+              <linearGradient id="metal-v" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+                <stop offset=".12" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".88" stop-color="#000" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+              </linearGradient>
+              <!-- The holes go through the strap, so the page shows behind them. -->
+              <mask id="holes" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="1000">
+                <rect width="300" height="1000" fill="#fff"/>
+                <g fill="#000">
+                  <circle cx="150" cy="842" r="5.5"/><circle cx="150" cy="876" r="5.5"/>
+                  <circle cx="150" cy="910" r="5.5"/><circle cx="150" cy="944" r="5.5"/>
+                  <circle cx="150" cy="978" r="5.5"/>
+                </g>
+              </mask>
+              <filter id="drop" x="-30%" y="-10%" width="160%" height="125%">
+                <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".35"/>
+              </filter>
+            </defs>
+            <g mask="url(#fade)">
+              <g mask="url(#holes)">
+                <rect class="strap" x="46" y="0" width="208" height="1000"/>
+                <rect x="46" y="0" width="208" height="1000" fill="url(#strap-shade)"/>
+              </g>
+              <g class="strap-holes">
+                <circle cx="150" cy="842" r="5.5"/><circle cx="150" cy="876" r="5.5"/>
+                <circle cx="150" cy="910" r="5.5"/><circle cx="150" cy="944" r="5.5"/>
+                <circle cx="150" cy="978" r="5.5"/>
+              </g>
+            </g>
+            <!-- Connectors: a short molded piece on each strap end that widens to the body and plugs into it. -->
+            <clipPath id="lug-clip"><path d="M51 211Q46 211 46 216C46 252 34 282 34 330V351H266V330C266 282 254 252 254 216Q254 211 249 211Z"/></clipPath>
+            <g class="lug">
+              <path class="lug__body" d="M51 211Q46 211 46 216C46 252 34 282 34 330V351H266V330C266 282 254 252 254 216Q254 211 249 211Z"/>
+              <path d="M51 211Q46 211 46 216C46 252 34 282 34 330V351H266V330C266 282 254 252 254 216Q254 211 249 211Z" fill="url(#strap-shade)"/>
+              <g clip-path="url(#lug-clip)" fill="none">
+                <!-- a molded lip along the body and two ribs near the seam -->
+                <circle cx="150" cy="351" r="125" stroke="#000" stroke-opacity=".22" stroke-width="1.2"/>
+                <circle cx="150" cy="351" r="126.3" stroke="#fff" stroke-opacity=".1" stroke-width="1"/>
+                <path d="M100 217.5H200M100 221.5H200" stroke="#000" stroke-opacity=".22" stroke-width="1" stroke-linecap="round"/>
+                <path d="M100 218.6H200M100 222.6H200" stroke="#fff" stroke-opacity=".08" stroke-width="1"/>
+              </g>
+              <path d="M47 211H253" stroke="#000" stroke-opacity=".45" stroke-width="1.5"/>
+              <path d="M48 212.6H252" stroke="#fff" stroke-opacity=".14" stroke-width="1"/>
+            </g>
+            <g class="lug" transform="rotate(180 150 500)">
+              <path class="lug__body" d="M51 211Q46 211 46 216C46 252 34 282 34 330V351H266V330C266 282 254 252 254 216Q254 211 249 211Z"/>
+              <path d="M51 211Q46 211 46 216C46 252 34 282 34 330V351H266V330C266 282 254 252 254 216Q254 211 249 211Z" fill="url(#strap-shade)"/>
+              <g clip-path="url(#lug-clip)" fill="none">
+                <!-- a molded lip along the body and two ribs near the seam -->
+                <circle cx="150" cy="351" r="125" stroke="#000" stroke-opacity=".22" stroke-width="1.2"/>
+                <circle cx="150" cy="351" r="126.3" stroke="#fff" stroke-opacity=".1" stroke-width="1"/>
+                <path d="M100 217.5H200M100 221.5H200" stroke="#000" stroke-opacity=".22" stroke-width="1" stroke-linecap="round"/>
+                <path d="M100 218.6H200M100 222.6H200" stroke="#fff" stroke-opacity=".08" stroke-width="1"/>
+              </g>
+              <path d="M47 211H253" stroke="#000" stroke-opacity=".45" stroke-width="1.5"/>
+              <path d="M48 212.6H252" stroke="#fff" stroke-opacity=".14" stroke-width="1"/>
+            </g>
+            <g filter="url(#drop)">
+              <!-- the seam where the strap meets the body -->
+              <rect x="31.5" y="232.5" width="237" height="535" rx="118.5" fill="#000" fill-opacity=".55"/>
+              <rect x="34" y="235" width="232" height="530" rx="116" fill="url(#metal)"/>
+              <rect x="34" y="235" width="232" height="530" rx="116" fill="url(#metal-v)"/>
+              <rect x="34.75" y="235.75" width="230.5" height="528.5" rx="115.25" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+              <rect x="41" y="242" width="218" height="516" rx="109" fill="#050506"/>
+              <rect x="41.5" y="242.5" width="217" height="515" rx="108.5" fill="none" stroke="#000" stroke-width="1"/>
+            </g>
+          </svg>
+          <canvas class="device__screen" id="screen" width="192" height="490" role="img" aria-label="Watchface"></canvas>
+          <svg class="device__glass" viewBox="0 0 300 1000" aria-hidden="true">
+            <defs>
+              <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+                <stop offset=".25" stop-color="#fff" stop-opacity=".05"/>
+                <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <clipPath id="glass-clip"><rect x="41" y="242" width="218" height="516" rx="109"/></clipPath>
+            </defs>
+            <rect x="41" y="242" width="218" height="516" rx="109" fill="url(#glare)" clip-path="url(#glass-clip)"/>
+          </svg>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="State">
+        <div class="controls__group">
+          <h2 class="controls__title">Screen</h2>
+          <div class="segmented" role="radiogroup" aria-label="Screen mode">
+            <label><input type="radio" name="mode" value="main" checked><span>Active</span></label>
+            <label><input type="radio" name="mode" value="aod"><span>Always-on</span></label>
+          </div>
+        </div>
+
+        <div class="controls__group">
+          <h2 class="controls__title">Clock</h2>
+          <div class="row">
+            <div class="field"><label class="field__label" for="time">Time</label><input id="time" type="time" required></div>
+            <div class="field"><label class="field__label" for="date">Date</label><input id="date" type="date" required></div>
+          </div>
+          <label class="switch"><input type="checkbox" role="switch" id="live" checked><span>Live</span></label>
+        </div>
+
+        <div class="controls__group">
+          <h2 class="controls__title">Weather</h2>
+          <div class="segmented weather-pick" role="radiogroup" aria-label="Condition">
+            <label><input type="radio" name="weather" value="0"><span><svg class="wx" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg>Clear</span></label>
+            <label><input type="radio" name="weather" value="1"><span><svg class="wx" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M160,36A92.09,92.09,0,0,0,79,84.36,68,68,0,1,0,72,220h88a92,92,0,0,0,0-184Zm0,160H72a44,44,0,0,1-1.82-88A91.86,91.86,0,0,0,68,128a12,12,0,0,0,24,0,68,68,0,1,1,68,68Z"/></svg>Cloudy</span></label>
+            <label><input type="radio" name="weather" value="8"><span><svg class="wx" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M156,12A80.22,80.22,0,0,0,82.39,60.36,56.76,56.76,0,0,0,76,60a56,56,0,0,0,0,112h29.58L86,201.34a12,12,0,1,0,20,13.32L134.42,172H156a80,80,0,0,0,0-160Zm0,136H76a32,32,0,0,1,0-64h.28c-.11,1.1-.2,2.2-.26,3.3a12,12,0,1,0,24,1.39A56.06,56.06,0,1,1,156,148Zm.65,58.66-26.67,40a12,12,0,1,1-20-13.32l26.66-40a12,12,0,1,1,20,13.32Z"/></svg>Rain</span></label>
+            <label><input type="radio" name="weather" value="14" checked><span><svg class="wx" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184,208a16,16,0,1,1-16-16A16,16,0,0,1,184,208Zm-64-16a16,16,0,1,0,16,16A16,16,0,0,0,120,192Zm-48,0a16,16,0,1,0,16,16A16,16,0,0,0,72,192ZM236,92a80.09,80.09,0,0,1-80,80H76A56,56,0,0,1,76,60a56.76,56.76,0,0,1,6.39.36A80.08,80.08,0,0,1,236,92Zm-24,0a56.06,56.06,0,0,0-112-3.31,12,12,0,1,1-24-1.38c.06-1.11.15-2.21.26-3.31H76a32,32,0,0,0,0,64h80A56.06,56.06,0,0,0,212,92Z"/></svg>Snow</span></label>
+            <label><input type="radio" name="weather" value="4"><span><svg class="wx" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M156,12A80.22,80.22,0,0,0,82.39,60.36,56.76,56.76,0,0,0,76,60a56,56,0,0,0,0,112h30.81l-13.1,21.82A12,12,0,0,0,104,212h18.81l-13.1,21.82a12,12,0,1,0,20.58,12.35l24-40A12,12,0,0,0,144,188H125.19l9.6-16H156a80,80,0,0,0,0-160Zm0,136H76a32,32,0,0,1,0-64h.28c-.11,1.1-.2,2.2-.26,3.3a12,12,0,1,0,24,1.39A56.06,56.06,0,1,1,156,148Z"/></svg>Storm</span></label>
+            <label><input type="radio" name="weather" value="18"><span><svg class="wx" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,208H72a12,12,0,0,1,0-24h48a12,12,0,0,1,0,24Zm64-24H160a12,12,0,0,0,0,24h24a12,12,0,0,0,0-24Zm-24,36H104a12,12,0,0,0,0,24h56a12,12,0,0,0,0-24ZM232,96a76.08,76.08,0,0,1-76,76H76A52,52,0,1,1,85,68.78,76,76,0,0,1,232,96Zm-24,0a52,52,0,0,0-104,0,12,12,0,0,1-24,0c0-1.24,0-2.48.09-3.71A29.28,29.28,0,0,0,76,92a28,28,0,0,0,0,56h80A52.06,52.06,0,0,0,208,96Z"/></svg>Fog</span></label>
+          </div>
+          <div class="field">
+            <div class="slider-head"><label class="field__label" for="temp">Temperature</label><output id="temp-out" for="temp"></output></div>
+            <input class="range" id="temp" type="range" min="-30" max="40" value="-5">
+          </div>
+        </div>
+
+        <div class="controls__group">
+          <h2 class="controls__title">Health</h2>
+          <div class="field">
+            <div class="slider-head"><label class="field__label" for="hr">Heart rate</label><output id="hr-out" for="hr"></output></div>
+            <input class="range" id="hr" type="range" min="0" max="200" value="72">
+          </div>
+          <label class="switch"><input type="checkbox" role="switch" id="workout"><span>Workout</span></label>
+          <p class="field__hint" id="zone-hint">Zones here assume a max of 190 bpm.</p>
+          <div class="field">
+            <div class="slider-head"><label class="field__label" for="steps">Steps</label><output id="steps-out" for="steps"></output></div>
+            <input class="range" id="steps" type="range" min="0" max="30000" step="1" value="8432">
+          </div>
+        </div>
+
+        <div class="controls__group">
+          <h2 class="controls__title">Band</h2>
+          <div class="field">
+            <div class="slider-head"><label class="field__label" for="battery">Battery</label><output id="battery-out" for="battery"></output></div>
+            <input class="range" id="battery" type="range" min="0" max="100" value="76">
+          </div>
+          <label class="switch"><input type="checkbox" role="switch" id="phone" checked><span>Phone</span></label>
+          <div class="field">
+            <span class="field__label" id="color-label">Color</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="color-label">
+              <label><input type="radio" name="color" value="black" checked><span>Black</span></label>
+              <label><input type="radio" name="color" value="silver"><span>Silver</span></label>
+              <label><input type="radio" name="color" value="pink"><span>Pink</span></label>
+              <label><input type="radio" name="color" value="blue"><span>Blue</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls__note">
+          <p class="links"><a href="https://github.com/pavelkorolevxyz/watchface#install">Install</a> <a href="https://github.com/pavelkorolevxyz/watchface">GitHub</a></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

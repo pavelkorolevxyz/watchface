@@ -1,0 +1,30 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update && sudo apt-get install -y libfribidi0
+      - run: uv sync --frozen
+      # The band keys installed faces by id, so every release gets its own: v1.2.3 is 167010203.
+      - name: Face id from the tag
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{1,2})$ ]]; then
+            echo "Tag $GITHUB_REF_NAME is not vMAJOR.MINOR.PATCH with numbers up to 99"; exit 1
+          fi
+          printf 'FACE_ID=167%02d%02d%02d\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" >> "$GITHUB_ENV"
+      - run: make face test
+      - name: Publish the .face
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/watch.face dist/preview.png --generate-notes

@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: astral-sh/setup-uv@v6
+      - name: FriBiDi for Pillow text layout
+        run: sudo apt-get update && sudo apt-get install -y libfribidi0
+      - run: uv sync --frozen
+      - run: make face
+      - run: make test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watchface
+          path: dist/

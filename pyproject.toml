@@ -1,0 +1,17 @@
+[project]
+name = "watchface"
+version = "1.0.0"
+description = "A watchface for the Xiaomi Smart Band 9, generated from Python"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["pillow==13.0.0"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
