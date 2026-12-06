@@ -68,7 +68,7 @@ make test        # renders fixed states and compares them with tests/golden
 make site        # draws the face 3× bigger into site/face; open site/index.html
 ```
 
-The band keys installed faces by id, so every release needs a new one. A `vMAJOR.MINOR.PATCH` tag builds the release with an id made from the version, `v1.2.3` gives `167010203`. Local builds use `167210080`; pass another with `make face FACE_ID=167210081`.
+The band keys installed faces by id, so every release needs a new one. To release, add a section to [CHANGELOG.md](CHANGELOG.md) and push a `vMAJOR.MINOR.PATCH` tag. The tag builds the release with an id made from the version, `v1.2.3` gives `167010203`. Local builds use `167210080`; pass another with `make face FACE_ID=167210081`.
 
 ## How it works
 
