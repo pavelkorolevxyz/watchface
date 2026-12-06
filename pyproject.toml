@@ -1,7 +1,7 @@
 [project]
 name = "watchface"
 version = "1.0.0"
-description = "A watchface for the Xiaomi Smart Band 9, generated from Python"
+description = "A watchface for the Xiaomi Smart Band 9"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
